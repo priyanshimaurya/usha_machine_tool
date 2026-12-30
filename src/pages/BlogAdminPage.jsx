@@ -347,14 +347,19 @@ export default function BlogAdminPage() {
           </form>
 
           {!health.ok && (
-            <div className="owner-setup-hint">
-              <strong>First-time MySQL setup:</strong>
-              <ol>
-                <li>Open <code>server/.env.example</code>, copy to <code>server/.env</code></li>
-                <li>Set your local MySQL <code>DB_PASSWORD</code> &amp; private <code>OWNER_PASSWORD</code></li>
-                <li>Run <code>npm.cmd run seed</code> then <code>npm.cmd start</code> in <code>server/</code></li>
-              </ol>
-            </div>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              style={{ width: '100%', justifyContent: 'center' }}
+              onClick={async () => {
+                setAuthLoading(true);
+                const h = await checkApiHealth();
+                setHealth(h);
+                setAuthLoading(false);
+              }}
+            >
+              Server Waking Up — Retry Connection
+            </button>
           )}
         </div>
       </section>

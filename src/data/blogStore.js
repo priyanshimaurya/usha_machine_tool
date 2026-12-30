@@ -340,7 +340,7 @@ export const fetchPublishedPosts = async () => {
   try {
     const res = await fetch(`${API_BASE}/posts`, {
       credentials: 'include',
-      signal: AbortSignal.timeout(2500)
+      signal: AbortSignal.timeout(12000)
     });
     if (!res.ok) throw new Error('API unavailable');
     const data = await res.json();
@@ -355,7 +355,7 @@ export const fetchPostById = async (id) => {
   try {
     const res = await fetch(`${API_BASE}/posts/${encodeURIComponent(id)}`, {
       credentials: 'include',
-      signal: AbortSignal.timeout(2500)
+      signal: AbortSignal.timeout(12000)
     });
     if (res.status === 404) return null;
     if (!res.ok) throw new Error('API unavailable');
@@ -368,11 +368,11 @@ export const fetchPostById = async (id) => {
 // Owner-only Admin API (MySQL + HttpOnly session cookie)
 export const checkApiHealth = async () => {
   try {
-    const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(2500) });
+    const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(25000) });
     const data = await parseJsonSafe(res);
     return { ok: res.ok && data.ok, database: data.database || 'disconnected', error: data.error };
   } catch {
-    return { ok: false, database: 'offline', error: 'Backend server is not running on port 4000.' };
+    return { ok: false, database: 'offline', error: 'Server is waking up. Please retry in a few seconds.' };
   }
 };
 
