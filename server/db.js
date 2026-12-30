@@ -1,12 +1,26 @@
 import 'dotenv/config';
 import mysql from 'mysql2/promise';
 
+export const getSslConfig = () => {
+  const mode = String(process.env.DB_SSL || '').toLowerCase();
+  if (mode === 'true' || mode === '1' || mode === 'required') {
+    if (process.env.DB_SSL_CA) {
+      return { ca: process.env.DB_SSL_CA.replace(/\\n/g, '\n'), rejectUnauthorized: true };
+    }
+    return { rejectUnauthorized: false };
+  }
+  return undefined;
+};
+
+const ssl = getSslConfig();
+
 export const dbConfig = {
   host: process.env.DB_HOST || 'localhost',
   port: Number(process.env.DB_PORT || 3306),
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'umt_packaging',
+  ...(ssl ? { ssl } : {}),
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
